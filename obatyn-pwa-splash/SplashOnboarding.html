@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obatyn: Check Before Giving Medicine</title>
+  <script>
+    (function () {
+      var pref = localStorage.getItem('obatyn-theme') || 'light';
+      var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'badge-bebas': '#16A34A',
+        'badge-terbatas': '#2563EB',
+        'badge-keras': '#C94C4C',
+        'badge-herbal': '#176B66',
+        'safe-bg': '#D9EFEB',
+        'safe-text': '#176B66',
+        'warn-bg': '#FEF3C7',
+        'warn-text': '#854D0E',
+        'warn-accent': '#E9AD48',
+        'dark-warn-bg': '#3B2E14',
+        'dark-warn-text': '#F0BC63',
+        'light-primary': '#176B66',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#176B66',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#176B66',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9EFEB',
+        'light-on-secondary-container': '#176B66',
+        'light-tertiary': '#854D0E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#854D0E',
+        'light-error': '#C94C4C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8F2424',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#263A3A',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#E2EAE7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F6F4',
+        'light-surface-container': '#EBF2EF',
+        'light-surface-container-high': '#E2EAE7',
+        'light-surface-container-highest': '#D9E5E1',
+        'light-on-surface': '#263A3A',
+        'light-surface-variant': '#D9EFEB',
+        'light-on-surface-variant': '#5B6E6A',
+        'light-outline': '#667B76',
+        'light-outline-variant': '#E2EAE7',
+        'light-inverse-surface': '#1B2927',
+        'light-inverse-on-surface': '#E8F1EE',
+        'light-inverse-primary': '#72BDB0',
+        'dark-primary': '#72BDB0',
+        'dark-on-primary': '#121C1B',
+        'dark-primary-container': '#29443F',
+        'dark-on-primary-container': '#E8F1EE',
+        'dark-secondary': '#72BDB0',
+        'dark-on-secondary': '#121C1B',
+        'dark-secondary-container': '#29443F',
+        'dark-on-secondary-container': '#E8F1EE',
+        'dark-tertiary': '#F0BC63',
+        'dark-on-tertiary': '#121C1B',
+        'dark-tertiary-container': '#3B2E14',
+        'dark-on-tertiary-container': '#F0BC63',
+        'dark-error': '#F07878',
+        'dark-on-error': '#121C1B',
+        'dark-error-container': '#3D1D1D',
+        'dark-on-error-container': '#FAD1D1',
+        'dark-background': '#121C1B',
+        'dark-on-background': '#E8F1EE',
+        'dark-surface': '#121C1B',
+        'dark-surface-dim': '#121C1B',
+        'dark-surface-bright': '#243532',
+        'dark-surface-container-lowest': '#1B2927',
+        'dark-surface-container-low': '#1B2927',
+        'dark-surface-container': '#1B2927',
+        'dark-surface-container-high': '#243532',
+        'dark-surface-container-highest': '#29443F',
+        'dark-on-surface': '#E8F1EE',
+        'dark-surface-variant': '#29443F',
+        'dark-on-surface-variant': '#A9BCB6',
+        'dark-outline': '#A9BCB6',
+        'dark-outline-variant': '#344A45',
+        'dark-inverse-surface': '#F7FAF9',
+        'dark-inverse-on-surface': '#263A3A',
+        'dark-inverse-primary': '#176B66',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-state-change">
+
+  <div class="min-h-[884px] w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Desktop Nav -->
+    <header class="px-gutter-md md:px-gutter-lg pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">medication</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Obatyn</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Cek Sebelum Memberikan Obat</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi utama desktop" class="hidden md:flex items-center gap-1">
+        <a href="../obatyn-pwa-splash/SplashOnboarding.html" aria-current="page" class="px-3 py-2 rounded-md font-label text-label-md bg-light-primary-container/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-semibold">Home</a>
+        <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Periksa Obat</a>
+        <a href="../obatyn-pwa-tentang/TentangObatyn.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Tentang</a>
+        <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Pengaturan</a>
+      </nav>
+
+      <button id="theme-toggle-btn" type="button" aria-label="Ganti tema terang atau gelap" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:opacity-90 shrink-0">
+        <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-sm md:py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md md:gap-gutter-lg items-start content-start">
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg-desktop text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg-mobile">
+            Cari informasi obat atau periksa obat yang sudah ada di rumah sebelum diberikan.
+          </h1>
+        </section>
+
+        <!-- Essential Short Limitation Note -->
+        <section aria-label="Catatan penting" class="p-gutter-sm rounded-md bg-warn-bg dark:bg-dark-warn-bg text-warn-text dark:text-dark-warn-text flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+            Pencarian ini menampilkan informasi indikasi pada sumber data, bukan diagnosis atau saran penggunaan. Informasi produk belum diverifikasi sepenuhnya.
+          </p>
+        </section>
+
+        <!-- Direct Physical Package Check Shortcut -->
+        <section class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sudah memegang obat di rumah?</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Periksa tanda bahaya, kemasan, dan kedaluwarsa.</span>
+          </div>
+          <a id="start-check-btn" href="../obatyn-pwa-checklist/CekTandaBahaya.html" class="shrink-0 inline-flex items-center gap-1 px-3 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-primary dark:text-dark-primary hover:border-light-primary">
+            <span>Periksa</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+      </div>
+
+      <!-- Two Entry Paths Card -->
+      <section aria-label="Pilih cara mencari" class="md:col-span-7 p-gutter-md md:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Pilih cara mencari</span>
+
+        <!-- Segmented Control -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant" role="tablist" aria-label="Mode pencarian">
+          <button id="tab-name" type="button" role="tab" aria-selected="true" class="py-2 px-2.5 rounded font-label text-label-sm bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary transition-colors duration-state-change">
+            Cari nama obat
+          </button>
+          <button id="tab-symptom" type="button" role="tab" aria-selected="false" class="py-2 px-2.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            Cari berdasarkan keluhan
+          </button>
+        </div>
+
+        <!-- Path A: Cari nama obat -->
+        <form id="form-name" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant focus-within:border-light-primary dark:focus-within:border-dark-primary">
+            <span class="material-symbols-outlined pl-3 text-title-lg text-light-outline dark:text-dark-outline" aria-hidden="true">search</span>
+            <input id="input-name" type="search" aria-label="Masukkan nama obat atau kandungannya" placeholder="Masukkan nama obat atau kandungannya" class="w-full bg-transparent border-0 py-2.5 px-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Contoh:</span>
+            <button type="button" data-fill-name="Panadol" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Panadol</button>
+            <button type="button" data-fill-name="Paracetamol" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Paracetamol</button>
+            <button type="button" data-fill-name="Antasida" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Antasida</button>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3.5 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cari obat</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Path B: Cari berdasarkan keluhan -->
+        <form id="form-symptom" class="hidden flex-col gap-gutter-sm">
+          <div class="flex items-center w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant focus-within:border-light-primary dark:focus-within:border-dark-primary">
+            <span class="material-symbols-outlined pl-3 text-title-lg text-light-outline dark:text-dark-outline" aria-hidden="true">manage_search</span>
+            <input id="input-symptom" type="search" aria-label="Cari berdasarkan keluhan" placeholder="Contoh: demam, batuk, sakit kepala" class="w-full bg-transparent border-0 py-2.5 px-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pintasan:</span>
+            <button type="button" data-fill-symptom="demam" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Demam</button>
+            <button type="button" data-fill-symptom="batuk" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Batuk</button>
+            <button type="button" data-fill-symptom="sakit kepala" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Sakit kepala</button>
+            <button type="button" data-fill-symptom="maag" class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary">Sakit maag</button>
+          </div>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3.5 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Cari informasi</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Minimal Bottom Navigation (Mobile) -->
+    <nav aria-label="Navigasi utama" class="md:hidden mt-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xs py-2 grid grid-cols-4 gap-1">
+      <a href="../obatyn-pwa-splash/SplashOnboarding.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-primary dark:text-dark-primary font-semibold">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Periksa Obat</span>
+      </a>
+      <a href="../obatyn-pwa-tentang/TentangObatyn.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tentang</span>
+      </a>
+      <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Pengaturan</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("theme-toggle-btn");
+      const icon = document.getElementById("theme-toggle-icon");
+      function syncIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+        icon.textContent = isDark ? "light_mode" : "dark_mode";
+      }
+      btn.addEventListener("click", () => {
+        const nextDark = !document.documentElement.classList.contains("dark");
+        document.documentElement.classList.toggle("dark", nextDark);
+        localStorage.setItem("obatyn-theme", nextDark ? "dark" : "light");
+        syncIcon();
+      });
+      syncIcon();
+
+      const tabName = document.getElementById("tab-name");
+      const tabSymptom = document.getElementById("tab-symptom");
+      const formName = document.getElementById("form-name");
+      const formSymptom = document.getElementById("form-symptom");
+      const inputName = document.getElementById("input-name");
+      const inputSymptom = document.getElementById("input-symptom");
+
+      const activeTabCls = "py-2 px-2.5 rounded font-label text-label-sm bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary transition-colors duration-state-change";
+      const idleTabCls = "py-2 px-2.5 rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change";
+
+      function setMode(mode) {
+        const isName = mode === "name";
+        tabName.className = isName ? activeTabCls : idleTabCls;
+        tabSymptom.className = isName ? idleTabCls : activeTabCls;
+        tabName.setAttribute("aria-selected", String(isName));
+        tabSymptom.setAttribute("aria-selected", String(!isName));
+        formName.classList.toggle("hidden", !isName);
+        formName.classList.toggle("flex", isName);
+        formSymptom.classList.toggle("hidden", isName);
+        formSymptom.classList.toggle("flex", !isName);
+      }
+
+      tabName.addEventListener("click", () => setMode("name"));
+      tabSymptom.addEventListener("click", () => setMode("symptom"));
+
+      document.querySelectorAll("[data-fill-name]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          inputName.value = chip.getAttribute("data-fill-name");
+          inputName.focus();
+        });
+      });
+      document.querySelectorAll("[data-fill-symptom]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          inputSymptom.value = chip.getAttribute("data-fill-symptom");
+          inputSymptom.focus();
+        });
+      });
+
+      formName.addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.name = "";
+        const q = inputName.value.trim();
+        window.location.href = `../obatyn-pwa-home/Beranda.html?mode=name&q=${encodeURIComponent(q)}`;
+      });
+
+      formSymptom.addEventListener("submit", (e) => {
+        e.preventDefault();
+        window.name = "";
+        const q = inputSymptom.value.trim();
+        window.location.href = `../obatyn-pwa-home/Beranda.html?mode=symptom&q=${encodeURIComponent(q)}`;
+      });
+
+      document.getElementById("start-check-btn").addEventListener("click", () => {
+        window.name = "";
+      });
+    })();
+  </script>
+
+
+</body></html>

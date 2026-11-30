@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Obatyn &amp; Penafian - Obatyn</title>
+  <script>
+    (function () {
+      var pref = localStorage.getItem('obatyn-theme') || 'light';
+      var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'badge-bebas': '#16A34A',
+        'badge-terbatas': '#2563EB',
+        'badge-keras': '#C94C4C',
+        'badge-herbal': '#176B66',
+        'safe-bg': '#D9EFEB',
+        'safe-text': '#176B66',
+        'warn-bg': '#FEF3C7',
+        'warn-text': '#854D0E',
+        'warn-accent': '#E9AD48',
+        'dark-warn-bg': '#3B2E14',
+        'dark-warn-text': '#F0BC63',
+        'light-primary': '#176B66',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#176B66',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#176B66',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9EFEB',
+        'light-on-secondary-container': '#176B66',
+        'light-tertiary': '#854D0E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#854D0E',
+        'light-error': '#C94C4C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8F2424',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#263A3A',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#E2EAE7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F6F4',
+        'light-surface-container': '#EBF2EF',
+        'light-surface-container-high': '#E2EAE7',
+        'light-surface-container-highest': '#D9E5E1',
+        'light-on-surface': '#263A3A',
+        'light-surface-variant': '#D9EFEB',
+        'light-on-surface-variant': '#5B6E6A',
+        'light-outline': '#667B76',
+        'light-outline-variant': '#E2EAE7',
+        'light-inverse-surface': '#1B2927',
+        'light-inverse-on-surface': '#E8F1EE',
+        'light-inverse-primary': '#72BDB0',
+        'dark-primary': '#72BDB0',
+        'dark-on-primary': '#121C1B',
+        'dark-primary-container': '#29443F',
+        'dark-on-primary-container': '#E8F1EE',
+        'dark-secondary': '#72BDB0',
+        'dark-on-secondary': '#121C1B',
+        'dark-secondary-container': '#29443F',
+        'dark-on-secondary-container': '#E8F1EE',
+        'dark-tertiary': '#F0BC63',
+        'dark-on-tertiary': '#121C1B',
+        'dark-tertiary-container': '#3B2E14',
+        'dark-on-tertiary-container': '#F0BC63',
+        'dark-error': '#F07878',
+        'dark-on-error': '#121C1B',
+        'dark-error-container': '#3D1D1D',
+        'dark-on-error-container': '#FAD1D1',
+        'dark-background': '#121C1B',
+        'dark-on-background': '#E8F1EE',
+        'dark-surface': '#121C1B',
+        'dark-surface-dim': '#121C1B',
+        'dark-surface-bright': '#243532',
+        'dark-surface-container-lowest': '#1B2927',
+        'dark-surface-container-low': '#1B2927',
+        'dark-surface-container': '#1B2927',
+        'dark-surface-container-high': '#243532',
+        'dark-surface-container-highest': '#29443F',
+        'dark-on-surface': '#E8F1EE',
+        'dark-surface-variant': '#29443F',
+        'dark-on-surface-variant': '#A9BCB6',
+        'dark-outline': '#A9BCB6',
+        'dark-outline-variant': '#344A45',
+        'dark-inverse-surface': '#F7FAF9',
+        'dark-inverse-on-surface': '#263A3A',
+        'dark-inverse-primary': '#176B66',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-state-change">
+
+  <div class="min-h-[884px] w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md md:px-gutter-lg py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">medication</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Tentang Obatyn</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tujuan, Sumber &amp; Batasan</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi utama desktop" class="hidden md:flex items-center gap-1">
+        <a href="../obatyn-pwa-splash/SplashOnboarding.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Home</a>
+        <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Periksa Obat</a>
+        <a href="../obatyn-pwa-tentang/TentangObatyn.html" aria-current="page" class="px-3 py-2 rounded-md font-label text-label-md bg-light-primary-container/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-semibold">Tentang</a>
+        <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Pengaturan</a>
+      </nav>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-md grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-start content-start">
+
+      <section class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg-mobile">
+          Obatyn - Cek Sebelum Memberikan Obat
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Obatyn membantu pengasuh dewasa di rumah mencari informasi obat dan memeriksa kemasan obat yang sudah ada di rumah sebelum diberikan kepada anggota keluarga.
+        </p>
+      </section>
+
+      <!-- Mandatory Safety Disclaimers -->
+      <section aria-label="Batasan penting" class="p-gutter-md rounded-md bg-light-error-container dark:bg-dark-error-container border border-light-error dark:border-dark-error flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs text-light-on-error-container dark:text-dark-on-error-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gpp_maybe</span>
+          <h2 class="font-title text-title-md" data-design-text-token="title-md">Batasan Penting</h2>
+        </div>
+        <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-error-container dark:text-dark-on-error-container" data-design-text-token="body-sm">
+          <li>• Obatyn <strong>tidak mendiagnosis</strong> penyakit atau kondisi medis.</li>
+          <li>• Pencarian keluhan hanya mencocokkan teks indikasi pada sumber data, <strong>bukan rekomendasi pengobatan</strong>.</li>
+          <li>• Obatyn <strong>tidak menggantikan</strong> dokter, apoteker, atau label resmi pada kemasan.</li>
+          <li>• Informasi dosis tidak ditampilkan apabila data produk belum diverifikasi sepenuhnya.</li>
+        </ul>
+      </section>
+
+      <!-- Source Integrity -->
+      <section class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sumber Informasi &amp; Peninjauan</h2>
+        <ul class="flex flex-col gap-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+          <li>• <strong>BPOM:</strong> identifikasi dan pengecekan registrasi produk.</li>
+          <li>• <strong>Kemasan &amp; brosur resmi produk:</strong> acuan utama aturan pakai, peringatan, dan syarat penerima.</li>
+          <li>• <strong>Kementerian Kesehatan:</strong> panduan swamedikasi umum.</li>
+          <li>• <strong>Tinjauan apoteker &amp; tenaga klinis:</strong> diperlukan sebelum informasi dosis diaktifkan.</li>
+        </ul>
+      </section>
+
+      <!-- Feedback & Credit -->
+      <section class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Masukan Pengguna</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Jika menemukan informasi yang perlu diperbaiki atau ingin memberi masukan, kirimkan catatan ke tim pengembang melalui <strong>masukan@obatyn.id</strong>.
+        </p>
+        <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-1" data-design-text-token="label-sm">
+          Dikembangkan oleh Tulalit Dev
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Minimal Bottom Navigation (Mobile) -->
+    <nav aria-label="Navigasi utama" class="md:hidden mt-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xs py-2 grid grid-cols-4 gap-1">
+      <a href="../obatyn-pwa-splash/SplashOnboarding.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Periksa Obat</span>
+      </a>
+      <a href="../obatyn-pwa-tentang/TentangObatyn.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-primary dark:text-dark-primary font-semibold">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tentang</span>
+      </a>
+      <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Pengaturan</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+
+</body></html>

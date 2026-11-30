@@ -1,0 +1,456 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pemeriksaan Obat - Obatyn</title>
+  <script>
+    (function () {
+      var pref = localStorage.getItem('obatyn-theme') || 'light';
+      var isDark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'badge-bebas': '#16A34A',
+        'badge-terbatas': '#2563EB',
+        'badge-keras': '#C94C4C',
+        'badge-herbal': '#176B66',
+        'safe-bg': '#D9EFEB',
+        'safe-text': '#176B66',
+        'warn-bg': '#FEF3C7',
+        'warn-text': '#854D0E',
+        'warn-accent': '#E9AD48',
+        'dark-warn-bg': '#3B2E14',
+        'dark-warn-text': '#F0BC63',
+        'light-primary': '#176B66',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#176B66',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#176B66',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9EFEB',
+        'light-on-secondary-container': '#176B66',
+        'light-tertiary': '#854D0E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#854D0E',
+        'light-error': '#C94C4C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#8F2424',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#263A3A',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#E2EAE7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F6F4',
+        'light-surface-container': '#EBF2EF',
+        'light-surface-container-high': '#E2EAE7',
+        'light-surface-container-highest': '#D9E5E1',
+        'light-on-surface': '#263A3A',
+        'light-surface-variant': '#D9EFEB',
+        'light-on-surface-variant': '#5B6E6A',
+        'light-outline': '#667B76',
+        'light-outline-variant': '#E2EAE7',
+        'light-inverse-surface': '#1B2927',
+        'light-inverse-on-surface': '#E8F1EE',
+        'light-inverse-primary': '#72BDB0',
+        'dark-primary': '#72BDB0',
+        'dark-on-primary': '#121C1B',
+        'dark-primary-container': '#29443F',
+        'dark-on-primary-container': '#E8F1EE',
+        'dark-secondary': '#72BDB0',
+        'dark-on-secondary': '#121C1B',
+        'dark-secondary-container': '#29443F',
+        'dark-on-secondary-container': '#E8F1EE',
+        'dark-tertiary': '#F0BC63',
+        'dark-on-tertiary': '#121C1B',
+        'dark-tertiary-container': '#3B2E14',
+        'dark-on-tertiary-container': '#F0BC63',
+        'dark-error': '#F07878',
+        'dark-on-error': '#121C1B',
+        'dark-error-container': '#3D1D1D',
+        'dark-on-error-container': '#FAD1D1',
+        'dark-background': '#121C1B',
+        'dark-on-background': '#E8F1EE',
+        'dark-surface': '#121C1B',
+        'dark-surface-dim': '#121C1B',
+        'dark-surface-bright': '#243532',
+        'dark-surface-container-lowest': '#1B2927',
+        'dark-surface-container-low': '#1B2927',
+        'dark-surface-container': '#1B2927',
+        'dark-surface-container-high': '#243532',
+        'dark-surface-container-highest': '#29443F',
+        'dark-on-surface': '#E8F1EE',
+        'dark-surface-variant': '#29443F',
+        'dark-on-surface-variant': '#A9BCB6',
+        'dark-outline': '#A9BCB6',
+        'dark-outline-variant': '#344A45',
+        'dark-inverse-surface': '#F7FAF9',
+        'dark-inverse-on-surface': '#263A3A',
+        'dark-inverse-primary': '#176B66',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'display-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-state-change">
+
+  <div class="min-h-[884px] w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto flex flex-col bg-light-background dark:bg-dark-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md md:px-gutter-lg py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a id="back-link" href="../obatyn-pwa-home/Beranda.html" aria-label="Kembali" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:opacity-90">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <span id="hdr-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Informasi Obat</span>
+          <span id="hdr-sub" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Ringkasan Sumber Data</span>
+        </div>
+      </div>
+
+      <nav aria-label="Navigasi utama desktop" class="hidden md:flex items-center gap-1">
+        <a href="../obatyn-pwa-splash/SplashOnboarding.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Home</a>
+        <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" aria-current="page" class="px-3 py-2 rounded-md font-label text-label-md bg-light-primary-container/15 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-semibold">Periksa Obat</a>
+        <a href="../obatyn-pwa-tentang/TentangObatyn.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Tentang</a>
+        <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="px-3 py-2 rounded-md font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Pengaturan</a>
+      </nav>
+
+      <span id="hdr-badge" class="px-2.5 py-1 rounded-full bg-warn-bg dark:bg-dark-warn-bg text-warn-text dark:text-dark-warn-text font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+        Belum Diverifikasi
+      </span>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 px-gutter-md md:px-gutter-lg py-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-start content-start">
+
+      <!-- Retained Checklist Warning (shown in result view when cautionSigns exist) -->
+      <section id="retained-warning" class="hidden md:col-span-12 p-gutter-md rounded-md bg-warn-bg dark:bg-dark-warn-bg text-warn-text dark:text-dark-warn-text flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md" data-design-text-token="title-md">Tanda yang Perlu Diperhatikan</h2>
+          <p id="retained-warning-text" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm"></p>
+        </div>
+      </section>
+
+      <!-- Product Identity -->
+      <section class="md:col-span-12 flex flex-col gap-gutter-xs">
+        <h1 id="res-name" class="font-display text-display-lg-mobile lg:text-display-lg-desktop text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg-mobile">
+          Panadol Anak-anak Syrup
+        </h1>
+        <p id="res-identity" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm"></p>
+      </section>
+
+      <!-- Left Column: Drug Info -->
+      <div class="md:col-span-7 flex flex-col gap-gutter-md">
+        <!-- Section 1: Kegunaan yang tercantum -->
+        <section class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Kegunaan yang tercantum</h2>
+          <p id="sec-indication" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md"></p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Kecocokan indikasi bukan jaminan obat aman untuk setiap orang.
+          </p>
+        </section>
+
+        <!-- Section 2: Kandungan dan bentuk sediaan -->
+        <section class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Kandungan dan bentuk sediaan</h2>
+          <p id="sec-composition" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm"></p>
+        </section>
+
+        <!-- Section 3: Hal yang perlu diperhatikan -->
+        <section class="p-gutter-md rounded-md bg-warn-bg dark:bg-dark-warn-bg text-warn-text dark:text-dark-warn-text flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md" data-design-text-token="title-md">Hal yang perlu diperhatikan</h2>
+          <p id="sec-cautions" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm"></p>
+        </section>
+      </div>
+
+      <!-- Right Column: Verification & Actions -->
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <!-- Section 4: Sumber informasi dan status verifikasi -->
+        <section aria-label="Sumber informasi dan status verifikasi" class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sumber informasi dan status verifikasi</h2>
+          <ul id="res-sources" class="flex flex-col gap-1 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></ul>
+        </section>
+
+        <!-- Transition Question (shown in view=info for non-Obat Keras) -->
+        <section id="physical-check-box" class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-2 border-light-primary dark:border-dark-primary flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Apakah obat ini sedang ada di rumah?</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Jika Anda sudah memegang kemasannya, lanjutkan ke pemeriksaan tanda bahaya, kecocokan produk, dan tanggal kedaluwarsa.
+            </p>
+          </div>
+
+          <a id="start-package-check-btn" href="../obatyn-pwa-checklist/CekTandaBahaya.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3.5 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary hover:opacity-90">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ya, periksa kemasan obat ini</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a id="back-search-btn" href="../obatyn-pwa-home/Beranda.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Tidak, kembali ke hasil pencarian</span>
+          </a>
+        </section>
+
+        <!-- Result Actions (shown in view=result) -->
+        <section id="result-actions" class="hidden flex-col gap-gutter-sm pt-gutter-xs pb-gutter-md">
+          <a href="../obatyn-pwa-nodose/TidakAdaDosis.html?reason=incomplete" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3.5 rounded-md bg-light-primary-container dark:bg-dark-primary text-light-on-primary-container dark:text-dark-on-primary hover:opacity-90">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Lihat Penjelasan &#34;Dosis Tidak Ditampilkan&#34;</span>
+          </a>
+          <a href="../obatyn-pwa-splash/SplashOnboarding.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Selesai &amp; Kembali ke Home</span>
+          </a>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Minimal Bottom Navigation (Mobile) -->
+    <nav aria-label="Navigasi utama" class="md:hidden mt-auto bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-xs py-2 grid grid-cols-4 gap-1">
+      <a href="../obatyn-pwa-splash/SplashOnboarding.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../obatyn-pwa-checklist/CekTandaBahaya.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-primary dark:text-dark-primary font-semibold">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Periksa Obat</span>
+      </a>
+      <a href="../obatyn-pwa-tentang/TentangObatyn.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Tentang</span>
+      </a>
+      <a href="../obatyn-pwa-pengaturan/Pengaturan.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Pengaturan</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const DETAILS = {
+        "panadol-syrup": {
+          name: "Panadol Anak-anak Syrup",
+          identity: "Paracetamol 160 mg/5 mL • Sirup 60 mL • BPOM: DBL7624501537A1",
+          indication: "Pada sumber data, produk ini tercatat untuk menurunkan demam dan meredakan nyeri pada anak.",
+          composition: "Paracetamol 160 mg/5 mL, sediaan sirup botol 60 mL.",
+          cautions: "Informasi peringatan dan petunjuk dosis terverifikasi belum tersedia. Periksa kemasan resmi atau tanyakan kepada apoteker sebelum digunakan.",
+          sources: [
+            "BPOM: Identitas registrasi produk tercatat (PT Sterling Products Indonesia).",
+            "Kemasan & brosur resmi: Belum selesai dicocokkan dengan kemasan fisik terkini.",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "panadol-suspension": {
+          name: "Panadol Anak-anak Suspension",
+          identity: "Paracetamol 250 mg/5 mL • Suspensi 60 mL • BPOM: DBL0824503433A1",
+          indication: "Pada sumber data, produk ini tercatat untuk menurunkan demam dan meredakan nyeri pada anak.",
+          composition: "Paracetamol 250 mg/5 mL, sediaan suspensi botol 60 mL.",
+          cautions: "Informasi peringatan dan petunjuk dosis terverifikasi belum tersedia. Periksa kemasan resmi atau tanyakan kepada apoteker sebelum digunakan.",
+          sources: [
+            "BPOM: Identitas registrasi produk tercatat (PT Sterling Products Indonesia).",
+            "Kemasan & brosur resmi: Belum selesai dicocokkan dengan kemasan fisik terkini.",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "paracetamol-generik": {
+          name: "Paracetamol",
+          identity: "Paracetamol / Acetaminophen • Tablet, Kaplet, Sirup, Drops, Suppositoria",
+          indication: "Pada sumber data, obat ini tercatat untuk meredakan nyeri ringan sampai sedang (sakit kepala, sakit gigi, nyeri otot, nyeri haid) serta menurunkan demam.",
+          composition: "Zat aktif Paracetamol / Acetaminophen (tersedia dalam beberapa kekuatan dan bentuk sediaan yang berbeda).",
+          cautions: "Informasi peringatan khusus per varian produk belum diverifikasi dari label resmi. Cocokkan kemasan fisik dan tanyakan kepada apoteker.",
+          sources: [
+            "Sumber awal: Catatan informasi umum obat (belum diverifikasi terhadap kemasan produk tertentu).",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "antasida-doen-kunyah": {
+          name: "Antasida Doen Tablet Kunyah",
+          identity: "Aluminium Hydroxide 200 mg; Magnesium Hydroxide 200 mg • Tablet kunyah",
+          indication: "Pada sumber data, obat ini tercatat untuk sakit maag dan mengurangi nyeri lambung akibat kelebihan asam lambung seperti mual, perih, dan kembung.",
+          composition: "Aluminium Hydroxide 200 mg dan Magnesium Hydroxide 200 mg dalam bentuk tablet kunyah.",
+          cautions: "Informasi peringatan resmi kemasan belum diverifikasi. Tanyakan kepada apoteker sebelum digunakan, terutama bila sedang mengonsumsi obat lain.",
+          sources: [
+            "Sumber awal: Catatan informasi umum obat (belum diverifikasi terhadap kemasan produk tertentu).",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "obh-berlico": {
+          name: "OBH Berlico Jeruk Nipis",
+          identity: "Sediaan sirup",
+          indication: "Pada sumber data, obat ini tercatat untuk batuk berdahak.",
+          composition: "Bentuk sediaan sirup. Rincian komposisi lengkap belum diverifikasi dari label resmi kemasan.",
+          cautions: "Informasi peringatan resmi kemasan belum diverifikasi. Periksa kemasan fisik dan tanyakan kepada apoteker sebelum digunakan.",
+          sources: [
+            "Sumber awal: Catatan informasi umum obat (belum diverifikasi terhadap kemasan produk tertentu).",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "bodrex-fbb-pe": {
+          name: "Bodrex Flu & Batuk Berdahak PE",
+          identity: "Paracetamol + Phenylephrine HCl + Guaifenesin + Bromhexine HCl • Kaplet",
+          indication: "Pada sumber data, obat ini tercatat untuk meredakan gejala flu seperti sakit kepala, demam, hidung tersumbat, bersin, disertai batuk.",
+          composition: "Kombinasi Paracetamol, Phenylephrine HCl, Guaifenesin, dan Bromhexine HCl dalam bentuk kaplet.",
+          cautions: "Informasi peringatan resmi kemasan belum diverifikasi. Produk kombinasi memerlukan kehati-hatian ekstra; tanyakan kepada apoteker sebelum digunakan.",
+          sources: [
+            "Sumber awal: Catatan informasi umum obat (belum diverifikasi terhadap kemasan produk tertentu).",
+            "Status verifikasi: Informasi produk ini belum diverifikasi sepenuhnya. Informasi dosis belum dapat ditampilkan."
+          ],
+          isObatKeras: false
+        },
+        "azithromycin-keras": {
+          name: "Azithromycin",
+          identity: "Azithromycin • Obat Keras (Memerlukan Resep Dokter)",
+          indication: "Pada sumber data, obat ini tercatat sebagai antibiotik resep untuk infeksi bakteri tertentu sesuai pedoman medis.",
+          composition: "Zat aktif Azithromycin (tersedia dalam tablet, kaplet, dan sirup kering).",
+          cautions: "Obat Keras tidak untuk swamedikasi. Penggunaan antibiotik tanpa resep dokter dapat membahayakan dan memicu resistensi.",
+          sources: [
+            "Status regulasi pada sumber data: Obat Keras (memerlukan resep dokter).",
+            "Obatyn tidak melayani pemeriksaan swamedikasi untuk obat resep."
+          ],
+          isObatKeras: true
+        }
+      };
+
+      let sess = {};
+      try { sess = JSON.parse(window.name || "{}"); } catch (e) { sess = {}; }
+      const params = new URLSearchParams(window.location.search);
+      const rawDrug = params.get("drug") || sess.drug;
+      const drug = rawDrug && DETAILS[rawDrug] ? rawDrug : "panadol-syrup";
+      const view = params.get("view") === "result" ? "result" : "info";
+      const backMode = params.get("mode") || "name";
+      const backQ = params.get("q") || "";
+      const d = DETAILS[drug];
+
+      document.getElementById("res-name").textContent = d.name;
+      document.getElementById("res-identity").textContent = d.identity;
+      document.getElementById("sec-indication").textContent = d.indication;
+      document.getElementById("sec-composition").textContent = d.composition;
+      document.getElementById("sec-cautions").textContent = d.cautions;
+
+      const srcEl = document.getElementById("res-sources");
+      d.sources.forEach((s) => {
+        const li = document.createElement("li");
+        li.textContent = `• ${s}`;
+        srcEl.appendChild(li);
+      });
+
+      const backSearchUrl = `../obatyn-pwa-home/Beranda.html?mode=${encodeURIComponent(backMode)}&q=${encodeURIComponent(backQ)}`;
+      document.getElementById("back-search-btn").href = backSearchUrl;
+
+      if (view === "result") {
+        document.getElementById("hdr-title").textContent = "Hasil Pemeriksaan";
+        document.getElementById("hdr-sub").textContent = "Langkah 5 dari 5";
+        document.getElementById("hdr-badge").textContent = "Pemeriksaan belum lengkap";
+        document.getElementById("back-link").href = `../obatyn-pwa-checker/CekKeamanan.html?drug=${encodeURIComponent(drug)}`;
+        document.getElementById("physical-check-box").classList.add("hidden");
+        document.getElementById("result-actions").classList.remove("hidden");
+        document.getElementById("result-actions").classList.add("flex");
+
+        if (Array.isArray(sess.cautionSigns) && sess.cautionSigns.length > 0) {
+          document.getElementById("retained-warning").classList.remove("hidden");
+          document.getElementById("retained-warning-text").textContent = `Catatan pantauan (${sess.cautionSigns.join(", ")}): cari pertolongan medis jika tanda yang disebutkan muncul atau kondisi memburuk.`;
+        }
+      } else {
+        document.getElementById("back-link").href = backSearchUrl;
+        if (d.isObatKeras) {
+          document.getElementById("hdr-badge").textContent = "Obat Keras";
+          document.getElementById("physical-check-box").classList.add("hidden");
+          document.getElementById("result-actions").classList.remove("hidden");
+          document.getElementById("result-actions").classList.add("flex");
+        } else {
+          document.getElementById("start-package-check-btn").addEventListener("click", () => {
+            sess.drug = drug;
+            window.name = JSON.stringify(sess);
+          });
+        }
+      }
+    })();
+  </script>
+
+
+</body></html>
